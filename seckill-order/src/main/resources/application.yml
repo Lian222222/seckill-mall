@@ -1,0 +1,66 @@
+server:
+  port: ${ORDER_PORT:8082}
+
+spring:
+  application:
+    name: seckill-order
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        enabled: ${NACOS_ENABLED:true}
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:13306}/${MYSQL_DB:seckill_demo}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:seckill}
+    password: ${MYSQL_PASSWORD:seckill}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 5
+      connection-timeout: 3000
+  sql:
+    init:
+      mode: never
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+      connect-timeout: 2s
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:seckill}
+    password: ${RABBITMQ_PASSWORD:seckill}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 20
+        default-requeue-rejected: false
+    template:
+      mandatory: true
+
+seckill:
+  order:
+    timeout-minutes: ${ORDER_TIMEOUT_MINUTES:1440}
+    timeout-scan-interval-ms: 30000
+    cache-sync-interval-ms: 3000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.seckill: INFO
+
