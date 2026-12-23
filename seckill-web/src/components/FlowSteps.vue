@@ -67,7 +67,7 @@ function statusOf(index) {
 .flow-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0;
+  gap: 18px;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -76,18 +76,22 @@ function statusOf(index) {
 .flow-step {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
   min-width: 0;
+  text-align: center;
 }
 
 .flow-step:not(:last-child)::after {
   position: absolute;
+  z-index: 0;
   top: 16px;
-  right: 9px;
-  left: 41px;
-  height: 1px;
+  left: calc(50% + 25px);
+  width: calc(100% - 32px);
+  height: 2px;
   content: "";
+  border-radius: 2px;
   background: var(--line);
 }
 
@@ -99,27 +103,27 @@ function statusOf(index) {
   position: relative;
   z-index: 1;
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
   place-items: center;
   color: #9ca39e;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
 }
 
 .done .step-marker {
   color: #fff;
-  border-color: #46856a;
-  background: #46856a;
+  border-color: var(--green);
+  background: var(--green);
 }
 
 .active .step-marker {
   color: var(--brand);
-  border-color: rgba(229, 72, 45, 0.34);
+  border-color: rgba(255, 80, 0, 0.42);
   background: var(--brand-soft);
-  box-shadow: 0 0 0 5px rgba(229, 72, 45, 0.08);
+  box-shadow: 0 0 0 5px rgba(255, 80, 0, 0.08);
 }
 
 .error .step-marker {
@@ -130,20 +134,23 @@ function statusOf(index) {
 
 .step-copy {
   display: grid;
+  width: 100%;
   min-width: 0;
-  padding-top: 3px;
+  justify-items: center;
 }
 
 .step-copy strong {
   font-size: 13px;
+  line-height: 1.45;
   white-space: nowrap;
 }
 
 .step-copy span {
-  margin-top: 4px;
+  min-height: 32px;
+  margin-top: 3px;
   color: var(--ink-soft);
-  font-size: 10px;
-  line-height: 1.4;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .active .step-copy strong {
@@ -165,15 +172,36 @@ function statusOf(index) {
 @media (max-width: 700px) {
   .flow-steps:not(.compact) {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 0;
+  }
+
+  .flow-steps:not(.compact) .flow-step {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 12px;
+    padding-bottom: 24px;
+    text-align: left;
+  }
+
+  .flow-steps:not(.compact) .flow-step:last-child {
+    padding-bottom: 0;
   }
 
   .flow-steps:not(.compact) .flow-step:not(:last-child)::after {
-    top: 36px;
-    bottom: -13px;
+    top: 38px;
+    bottom: 0;
     left: 16px;
-    width: 1px;
+    width: 2px;
     height: auto;
+  }
+
+  .flow-steps:not(.compact) .step-copy {
+    justify-items: start;
+    padding-top: 1px;
+  }
+
+  .flow-steps:not(.compact) .step-copy span {
+    min-height: 0;
   }
 
   .compact .step-copy {
